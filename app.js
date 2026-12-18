@@ -1,0 +1,29 @@
+const $=s=>document.querySelector(s);
+const chats=[
+{id:1,name:"Александр",kind:"personal",preview:"Давай, договорились!",time:"19:42",unread:2,color:"linear-gradient(135deg,#62b7a5,#318b83)",online:true,letter:"А",messages:[{text:"Привет! Как дела?",time:"19:38",mine:false},{text:"Всё отлично, работаю над OpenChat.",time:"19:40",mine:true},{text:"Давай, договорились!",time:"19:42",mine:false}]},
+{id:2,name:"OpenChat Community",kind:"groups",preview:"Мария: Отличное обновление 🔥",time:"19:31",unread:5,color:"linear-gradient(135deg,#9b83d8,#7056b4)",letter:"O",messages:[{text:"Добро пожаловать в сообщество OpenChat!",time:"18:50",mine:false},{text:"Здесь обсуждаем идеи и новые функции.",time:"18:52",mine:false},{text:"Отличное обновление 🔥",time:"19:31",mine:false}]},
+{id:3,name:"Новости технологий",kind:"channels",preview:"Новые проекты с открытым кодом",time:"18:56",unread:0,color:"linear-gradient(135deg,#e7a65a,#c77b36)",letter:"Н",messages:[{text:"Новости технологий",time:"18:00",mine:false},{text:"Новые проекты с открытым кодом появляются каждый день. Следите за обновлениями!",time:"18:56",mine:false}]},
+{id:4,name:"Мама",kind:"personal",preview:"Позвони, когда освободишься",time:"Вчера",unread:0,color:"linear-gradient(135deg,#e58d9d,#c65c7b)",letter:"М",messages:[{text:"Как у тебя дела?",time:"Вчера",mine:false},{text:"Всё хорошо ❤️",time:"Вчера",mine:true},{text:"Позвони, когда освободишься",time:"Вчера",mine:false}]},
+{id:5,name:"Дизайн и разработка",kind:"groups",preview:"Илья: Отправил макет",time:"Вт",unread:0,color:"linear-gradient(135deg,#6e9ed5,#416fae)",letter:"Д",messages:[{text:"Отправил макет",time:"Вт",mine:false}]},
+{id:6,name:"OpenGram Updates",kind:"channels",preview:"Обновления серверной платформы",time:"Пн",unread:0,color:"linear-gradient(135deg,#65b6c8,#39889c)",letter:"O",messages:[{text:"Обновления серверной платформы",time:"Пн",mine:false}]}
+];
+let activeId=null,filter="all";
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderChats(){const q=$("#searchInput").value.toLowerCase();const list=chats.filter(c=>(filter==="all"||c.kind===filter)&&c.name.toLowerCase().includes(q));$("#chatList").innerHTML=list.map(c=>`<div class="chat-item ${c.id===activeId?"active":""}" data-id="${c.id}"><div class="avatar ${c.online?"online":""}" style="background:${c.color}">${c.letter}</div><div class="chat-meta"><div class="chat-row"><span class="chat-name">${escapeHtml(c.name)}</span><span class="chat-time">${c.time}</span></div><div class="chat-row"><span class="chat-preview">${escapeHtml(c.preview)}</span>${c.unread?`<span class="unread">${c.unread}</span>`:""}</div></div></div>`).join("")||'<div style="padding:25px;text-align:center;color:#91a0aa;font-size:12px">Ничего не найдено</div>';}
+function renderMessages(){const c=chats.find(x=>x.id===activeId);if(!c)return;$("#messages").innerHTML=c.messages.map(m=>`<div class="message ${m.mine?"mine":""}"><div class="message-text">${escapeHtml(m.text)}</div><div class="message-foot">${m.time}${m.mine?" · ✓✓":""}</div></div>`).join("");$("#messages").scrollTop=$("#messages").scrollHeight;$("#headerName").textContent=c.name;$("#headerPresence").textContent=c.online?"в сети":c.kind==="channels"?"канал":c.kind==="groups"?"группа":"был(а) недавно";$("#headerAvatar").textContent=c.letter;$("#headerAvatar").style.background=c.color;$("#detailsAvatar").textContent=c.letter;$("#detailsAvatar").style.background=c.color;$("#detailsName").textContent=c.name;$("#detailsMeta").textContent=c.kind==="channels"?"Публичный канал":c.kind==="groups"?"Групповой чат":"Личный диалог";$("#detailsType").textContent=c.kind==="channels"?"Канал":c.kind==="groups"?"Группа":"Личный чат";$("#detailsCount").textContent=c.messages.length;$("#messageInput").disabled=false;$("#sendButton").disabled=false;$("#messageInput").focus();}
+function openChat(id){activeId=id;const c=chats.find(x=>x.id===id);c.unread=0;renderChats();renderMessages();$("#app").classList.add("chat-open");}
+function toast(s){const el=$("#toast");el.textContent=s;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2300);}
+$("#chatList").addEventListener("click",e=>{const item=e.target.closest(".chat-item");if(item)openChat(Number(item.dataset.id));});
+$("#searchInput").addEventListener("input",renderChats);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;renderChats();}));
+$("#messageForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#messageInput"),text=input.value.trim();if(!text||!activeId)return;const c=chats.find(x=>x.id===activeId);const now=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});c.messages.push({text,time:now,mine:true});c.preview=text;c.time=now;input.value="";renderMessages();renderChats();});
+$("#newChatButton").addEventListener("click",()=>toast("Создание новых диалогов подключим к серверу."));
+$("#settingsButton").addEventListener("click",()=>toast("Настройки аккаунта появятся после подключения авторизации."));
+$("#menuButton").addEventListener("click",()=>toast("Меню OpenChat"));
+$("#attachButton").addEventListener("click",()=>toast("Загрузка файлов появится после подключения файлового сервера."));
+$("#emojiButton").addEventListener("click",()=>{$("#messageInput").value+=" 😊";$("#messageInput").focus();});
+$("#inChatSearch").addEventListener("click",()=>toast("Поиск по истории чата — в разработке."));
+$("#infoButton").addEventListener("click",()=>{$("#app").classList.toggle("details-open");});
+$("#closeDetails").addEventListener("click",()=>$("#app").classList.remove("details-open"));
+$("#backButton").addEventListener("click",()=>$("#app").classList.remove("chat-open"));
+renderChats();
