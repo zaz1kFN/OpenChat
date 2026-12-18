@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17212b" />
+  <meta name="description" content="OpenChat — независимый веб-мессенджер с открытым исходным кодом." />
+  <title>OpenChat — мессенджер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <aside class="sidebar">
+      <header class="side-head">
+        <button class="icon-btn menu-btn" id="menuButton" aria-label="Меню">☰</button>
+        <div class="brand"><span class="brand-mark">O</span><span>OpenChat</span></div>
+        <button class="icon-btn" id="newChatButton" aria-label="Новый чат" title="Новый чат">＋</button>
+      </header>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск" autocomplete="off"></div>
+      <nav class="filters" aria-label="Фильтр чатов">
+        <button class="filter active" data-filter="all">Все</button>
+        <button class="filter" data-filter="personal">Личные</button>
+        <button class="filter" data-filter="groups">Группы</button>
+        <button class="filter" data-filter="channels">Каналы</button>
+      </nav>
+      <div class="chat-list" id="chatList" aria-label="Список чатов"></div>
+      <footer class="side-footer"><span class="status-dot"></span><span>Локальный демо-режим</span><button id="settingsButton">Настройки</button></footer>
+    </aside>
+    <section class="conversation">
+      <header class="chat-head" id="chatHeader">
+        <div class="chat-head-person"><div class="avatar large" id="headerAvatar">A</div><div><div class="chat-title" id="headerName">Выберите чат</div><div class="chat-presence" id="headerPresence">OpenChat</div></div></div>
+        <div class="head-actions"><button class="icon-btn" title="Поиск в чате" id="inChatSearch">⌕</button><button class="icon-btn" title="Информация" id="infoButton">ⓘ</button><button class="icon-btn mobile-only" id="backButton">←</button></div>
+      </header>
+      <div class="messages" id="messages">
+        <div class="welcome"><div class="welcome-logo">O</div><h1>Добро пожаловать в OpenChat</h1><p>Выберите диалог слева, чтобы начать общение.</p><span>Ваше пространство для общения.</span></div>
+      </div>
+      <form class="composer" id="messageForm">
+        <button class="icon-btn attach-btn" type="button" id="attachButton" title="Прикрепить файл">＋</button>
+        <input id="messageInput" type="text" placeholder="Написать сообщение..." autocomplete="off" disabled />
+        <button class="icon-btn emoji-btn" type="button" id="emojiButton" title="Эмодзи">☺</button>
+        <button class="send-btn" type="submit" id="sendButton" disabled aria-label="Отправить">➤</button>
+      </form>
+    </section>
+    <aside class="details" id="detailsPanel">
+      <div class="details-top"><span>Информация</span><button class="icon-btn" id="closeDetails">×</button></div>
+      <div class="details-content"><div class="avatar huge" id="detailsAvatar">O</div><h2 id="detailsName">OpenChat</h2><p id="detailsMeta">Информация о собеседнике</p><div class="detail-line"><span>Тип</span><strong id="detailsType">—</strong></div><div class="detail-line"><span>Сообщений</span><strong id="detailsCount">—</strong></div></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
