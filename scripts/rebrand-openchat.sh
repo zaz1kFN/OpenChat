@@ -54,18 +54,33 @@ if [[ ! -f "$BUILD_VARS" ]]; then
   exit 3
 fi
 
-python3 - "$BUILD_VARS" "${OPENCHAT_API_ID:-17349}" "${OPENCHAT_API_HASH:-344583e45741c457fe1862106095a5eb}" <<'PY'
+python3 - "$BUILD_VARS" "${OPENCHAT_API_ID:-}" "${OPENCHAT_API_HASH:-}" <<'PY'
 from pathlib import Path
 import re, sys
 p = Path(sys.argv[1])
 api_id, api_hash = sys.argv[2], sys.argv[3]
-if not api_id.isdigit() or not re.fullmatch(r"[0-9a-fA-F]{32}", api_hash):
-    raise SystemExit("Invalid Telegram API credentials")
 s = p.read_text(encoding="utf-8")
-s, a = re.subn(r"public static int APP_ID = \d+;", f"public static int APP_ID = {api_id};", s)
-s, b = re.subn(r'public static String APP_HASH = "[^"]*";', f'public static String APP_HASH = "{api_hash}";', s)
+
+# A fork must not claim Telegram's app-only passkey entitlement or fetch
+# upstream-branded app updates. Keep the upstream public API credentials
+# already present in BuildVars unless the owner supplies their own pair.
+s, a = re.subn(r"public static boolean SUPPORTS_PASSKEYS = true;", "public static boolean SUPPORTS_PASSKEYS = false;", s)
+s, b = re.subn(r"public static boolean CHECK_UPDATES = true;", "public static boolean CHECK_UPDATES = false;", s)
 if a != 1 or b != 1:
-    raise SystemExit(f"Could not patch API credentials uniquely (id={a}, hash={b})")
+    raise SystemExit(f"Could not safely disable fork-only features (passkeys={a}, updates={b})")
+
+if bool(api_id) != bool(api_hash):
+    raise SystemExit("Set both OPENCHAT_API_ID and OPENCHAT_API_HASH, or leave both unset")
+if api_id:
+    if not api_id.isdigit() or not re.fullmatch(r"[0-9a-fA-F]{32}", api_hash):
+        raise SystemExit("Invalid Telegram API credentials")
+    s, a = re.subn(r"public static int APP_ID = \\d+;", f"public static int APP_ID = {api_id};", s)
+    s, b = re.subn(r'public static String APP_HASH = "[^"]*";', f'public static String APP_HASH = "{api_hash}";', s)
+    if a != 1 or b != 1:
+        raise SystemExit(f"Could not patch API credentials uniquely (id={a}, hash={b})")
+else:
+    print("Using the upstream client's existing API credentials; no API secrets supplied.")
+
 p.write_text(s, encoding="utf-8")
 PY
 
