@@ -3,6 +3,9 @@ name: OpenChat Android debug build
 on:
   push:
     branches: [main]
+    paths:
+      - "scripts/rebrand-openchat.sh"
+      - ".github/workflows/android-debug.yml"
   workflow_dispatch:
 
 permissions:
