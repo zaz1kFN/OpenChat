@@ -74,7 +74,7 @@ if bool(api_id) != bool(api_hash):
 if api_id:
     if not api_id.isdigit() or not re.fullmatch(r"[0-9a-fA-F]{32}", api_hash):
         raise SystemExit("Invalid Telegram API credentials")
-    s, a = re.subn(r"public static int APP_ID = \\d+;", f"public static int APP_ID = {api_id};", s)
+    s, a = re.subn(r"public static int APP_ID = \d+;", f"public static int APP_ID = {api_id};", s)
     s, b = re.subn(r'public static String APP_HASH = "[^"]*";', f'public static String APP_HASH = "{api_hash}";', s)
     if a != 1 or b != 1:
         raise SystemExit(f"Could not patch API credentials uniquely (id={a}, hash={b})")
