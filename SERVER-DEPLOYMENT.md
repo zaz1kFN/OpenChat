@@ -23,7 +23,7 @@ The upstream setup wizard currently provides a development login-code mode for l
 
 ## Client connection
 
-The Android client supports adding a custom server using `host:port`. It discovers the server RSA key, data-center ID and display identity through `/owpengram/server-info` on the same port when WebSocket/self-configuration is enabled.
+**No client patch is required to add a custom server.** The OpenChat APK already includes the upstream OwpenGram server-selection screen. On the login/server-selection screen choose **Add server**, enter `host:port`, and the client discovers the server RSA key, data-center ID and display identity through `/owpengram/server-info` on the same port. Full step-by-step instructions are in [OPENCHAT-SERVER-SETUP.md](OPENCHAT-SERVER-SETUP.md).
 
 ## Current blocker
 
