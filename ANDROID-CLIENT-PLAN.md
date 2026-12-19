@@ -39,3 +39,14 @@ Backend source: https://github.com/owpengram/owpengram-server
 - The APK's embedded revision has not been confirmed to be the exact source revision of the public candidate.
 
 Never publish private signing keys, API hashes, passwords, or server secrets in the repository.
+
+## Environment audit (2026-12-19)
+
+- Confirmed the linked GitHub account has write/admin access to `zaz1kFN/OpenChat`, but only read access to both upstream OwpenGram repositories.
+- The Android source repository reports a GitHub size of about 1,008,614 KB. It is not a small source bundle that can safely be copied through the available file-editing interface.
+- The uploaded APK's embedded revision `4c310113f80f4ee96678638f33f5760f7d2a81d5` was checked against upstream commit search; no matching commit was returned. Exact source provenance therefore remains unverified.
+- The current build environment has Java 21 and Git, but no Android SDK, SDK manager, Gradle executable, or Android build-tools/NDK installation. A local APK build cannot run here.
+- The upstream build requires JDK 17+, Android SDK API 36, build-tools 36.0.0, NDK 27.2.12479018, plus Telegram API ID/hash from `my.telegram.org/apps`. Those API credentials and a production signing keystore are not present in the project.
+- No VPS/host, domain, DNS, persistent storage, or SMS/phone-code delivery provider has been connected. A production OpenChat server cannot be provisioned or made publicly reachable without those infrastructure resources.
+
+These are verified blockers, not completed tasks. Do not mark the Android app or server as deployed until an actual build and end-to-end test have succeeded.
