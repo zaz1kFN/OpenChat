@@ -1,0 +1,48 @@
+name: OpenChat compatible server build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/server-build.yml"
+      - "SERVER-DEPLOYMENT.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout OpenChat build scripts
+        uses: actions/checkout@v4
+
+      - name: Checkout compatible MTProto server
+        uses: actions/checkout@v4
+        with:
+          repository: owpengram/owpengram-server
+          ref: main
+          path: server-source
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+          cache: false
+
+      - name: Build server control binary
+        working-directory: server-source
+        run: |
+          mkdir -p bin
+          go build -trimpath -ldflags="-s -w" -o bin/owpengram-ctl ./cmd/owpengram-ctl
+
+      - name: Upload server binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenChat-server-linux-amd64
+          path: server-source/bin/owpengram-ctl
+          if-no-files-found: error
+          retention-days: 14
