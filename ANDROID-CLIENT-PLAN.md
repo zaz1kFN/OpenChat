@@ -8,7 +8,7 @@ The uploaded `OwpenGram.apk` is a Telegram-derived Android application. The matc
 - Android client license: GNU GPL v2 or later (see upstream `LICENSE`).
 - Upstream README identifies MTProto API layer 233 and Telegram for Android 13.2.1.
 
-The APK's embedded VCS revision is `4c310113f80f4ee96678638f33f5760f7d2a81d5`. This hash has not yet been verified against the current upstream repository, so the exact binary-to-source match remains unconfirmed. Do not patch the APK binary as a substitute for source.
+The APK manifest contains the application namespace `com.owpengram.messenger`, which matches the upstream Android project configuration. The APK also embeds VCS revision `4c310113f80f4ee96678638f33f5760f7d2a81d5`; that exact hash has not yet been verified against the current upstream history. Do not patch the APK binary as a substitute for source.
 
 ## Backend compatibility decision
 
