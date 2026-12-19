@@ -14,7 +14,7 @@ The source is fetched at build time rather than copied into this repository beca
 
 ## API credentials
 
-If repository Actions secrets `OPENCHAT_API_ID` and `OPENCHAT_API_HASH` are configured, the workflow uses them. Otherwise it falls back to the upstream project's documented Telegram **test** credentials. A build made with test credentials is for UI/install testing and is not suitable for normal account sign-in.
+If repository Actions secrets `OPENCHAT_API_ID` and `OPENCHAT_API_HASH` are configured, the workflow uses them. If both are absent, it preserves the API ID/hash already present in the upstream client source; it does not replace them with guessed or test credentials. Register OpenChat's own API credentials through Telegram's developer portal before public distribution.
 
 Never put API hashes, signing keys, passwords, or server secrets in source control.
 
